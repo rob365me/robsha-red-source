@@ -1,0 +1,19 @@
+packages:
+  - docs
+  - extension
+
+overrides:
+  vite@*: npm:@voidzero-dev/vite-plus-core@8.4.4001
+  vitest@*: 5.1.2
+
+strictPeerDependencies: false
+allowBuilds:
+  '@parcel/watcher': true
+  esbuild: true
+  sharp: true
+  simple-git-hooks: true
+  unrs-resolver: true
+  workerd: true
+minimumReleaseAgeExclude:
+  - react-i18next@18.0.4
+  - fumadocs-mdx@16.1.6

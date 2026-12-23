@@ -1,0 +1,56 @@
+# Build & framework outputs
+.output
+.data
+.nuxt
+.nitro
+.cache
+.cloudflare
+.tanstack
+.wrangler
+dist
+src/routeTree.gen.ts
+docs/dist
+docs/.tanstack
+docs/.cloudflare
+docs/.source
+docs/src/routeTree.gen.ts
+extension/.wxt
+extension/.output
+
+# Node dependencies
+node_modules
+
+# Logs
+./logs
+*.log
+
+# Misc
+.DS_Store
+.fleet
+.idea
+
+# Local env files
+.env
+.env.*
+!.env.example
+.dev.*
+
+# Generated assets & types
+/worker-configuration.d.ts
+wrangler.deploy.jsonc
+public/world.json
+public/countries.geojson
+site
+cache
+.kiro/steering/locale.md
+
+.claude
+.opencode
+.agents
+skills
+!skills/sink
+
+opencode.json
+
+# Local deepwork session state
+.slim/deepwork/
