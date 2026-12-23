@@ -17,6 +17,25 @@ git -c core.autocrlf=false archive "$ref" | tar -x -C "$work/new"
 # Workflows would run in the public repository, so leave them out.
 rm -rf "$work/new/.github/workflows"
 
+# Private documents and agent instructions.
+rm -rf "$work/new/rob-s-docs" "$work/new/CLAUDE.local.md"
+
+# Also leave out any other Markdown file that upstream Sink does not have.
+upstream=${UPSTREAM_URL:-https://github.com/miantiao-me/Sink.git}
+git clone --quiet --bare --depth 1 --filter=blob:none "$upstream" "$work/upstream.git"
+git -C "$work/upstream.git" ls-tree -r -z --name-only HEAD | tr '\0' '\n' > "$work/upstream-files"
+if ! grep -qxF 'README.md' "$work/upstream-files"; then
+  echo 'Not published. Could not read the file list of upstream Sink.' >&2
+  exit 1
+fi
+(cd "$work/new" && find . \( -iname '*.md' -o -iname '*.markdown' \) -print) | while IFS= read -r file; do
+  file=${file#./}
+  if ! grep -qxF -- "$file" "$work/upstream-files"; then
+    echo "Left out private note: $file"
+    rm -- "$work/new/$file"
+  fi
+done
+
 # Stop if a file that should stay private has been committed.
 private=$(cd "$work/new" && find . \( -name '.env' -o -name '.env.*' -o -name '.dev.vars*' \
   -o -name '*.pem' -o -name '*.key' -o -name 'wrangler.deploy.jsonc' \) ! -name '.env.example' -print)
