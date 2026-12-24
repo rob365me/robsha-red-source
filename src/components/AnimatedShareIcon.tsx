@@ -18,7 +18,12 @@ interface AnimatedShareIconProps {
   className?: string
 }
 
-/** Decorative: give the surrounding button or link its accessible name. */
+/**
+ * Decorative: give the surrounding button or link its accessible name.
+ *
+ * Only the colors inside the icon change, so it keeps running under reduced
+ * motion. The important values outrank the global rule that stops animations.
+ */
 export function AnimatedShareIcon({ effect, className }: AnimatedShareIconProps) {
   const id = useId()
   const maskId = `${id}-mask`
@@ -72,7 +77,7 @@ export function AnimatedShareIcon({ effect, className }: AnimatedShareIconProps)
             width="48"
             height="24"
             fill={`url(#${gradientId})`}
-            className="animate-share-rainbow"
+            className="animate-share-rainbow [animation-duration:2.4s]! [animation-iteration-count:infinite]!"
           />
         ) : (
           <>
@@ -83,7 +88,7 @@ export function AnimatedShareIcon({ effect, className }: AnimatedShareIconProps)
               rx="8"
               ry="22"
               fill={`url(#${gradientId})`}
-              className="animate-share-cylon"
+              className="animate-share-cylon [animation-duration:1.1s]! [animation-iteration-count:infinite]!"
             />
           </>
         )}

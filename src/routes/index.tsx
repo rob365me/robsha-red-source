@@ -1,7 +1,10 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { useEffect } from 'react'
 
+import { AnimatedShareIcon } from '@/components/AnimatedShareIcon'
 import { HomeLayout } from '@/components/HomeLayout'
+import { HomeMoire } from '@/components/HomeMoire'
+import { SiteWordmark } from '@/components/SiteWordmark'
 import { useRuntimeConfigStore } from '@/stores/useRuntimeConfigStore'
 
 export const Route = createFileRoute('/')({
@@ -19,14 +22,21 @@ function HomePage() {
   }, [homeURL])
 
   return (
-    <HomeLayout>
-      <div className="mx-auto flex w-full max-w-5xl flex-col gap-12 px-4 py-10 sm:px-6 md:gap-16 md:py-14">
-        {/*<HomeHero />*/}
-        {/*<HomeStats />*/}
-        {/*<HomeFeatures />*/}
-        {/*<HomeTestimonials />*/}
-        {/*<HomeCta />*/}
-      </div>
+    <HomeLayout showHeader={false}>
+      <HomeMoire>
+        <h1
+          aria-label="Rob Shared"
+          className="dark flex flex-col items-center gap-2.5 text-white sm:flex-row"
+        >
+          <AnimatedShareIcon effect="cylon" className="size-28 shrink-0 sm:size-36" />
+          <SiteWordmark className="text-4xl sm:text-5xl" />
+        </h1>
+      </HomeMoire>
+      {/*<HomeHero />*/}
+      {/*<HomeStats />*/}
+      {/*<HomeFeatures />*/}
+      {/*<HomeTestimonials />*/}
+      {/*<HomeCta />*/}
     </HomeLayout>
   )
 }
