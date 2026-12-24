@@ -148,8 +148,9 @@ export default defineConfig(({ isPreview, mode }) => {
       compatibilityFlags: ['nodejs_compat'],
       // Serve production only through the custom domain so its zone firewall rules always apply.
       workersDev: false,
-      // Defaults to `workersDev`, so keep branch preview URLs on explicitly.
-      previewUrls: true,
+      // Branch previews also use the custom domain only, because zone firewall
+      // rules can't cover `workers.dev` addresses.
+      previewUrls: false,
       observability: {
         logs: {
           enabled: true,

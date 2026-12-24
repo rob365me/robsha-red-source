@@ -1,5 +1,5 @@
 export const APP_CONFIG = {
-  title: 'rob sha.red',
+  title: 'Rob Sha.red',
   documentation: '',
   github: 'https://github.com/miantiao-me/sink',
   // Source code of this modified version. The AGPL requires offering it to visitors.
